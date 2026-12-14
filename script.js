@@ -1,11 +1,16 @@
 const API_URL = 'https://api.collectapi.com/imdb/imdbSearchByName';
-const API_KEY = 'apikey 3NxW9JhF6FbNjEZ7ftokk8:58O5ZWD6641TJonL1zqVWO'; // Substitua pela sua chave da API
+// A chave vem de config.js (ver config.example.js), que não é enviado para o GitHub.
+const API_KEY = window.COLLECTAPI_KEY;
 const moviesList = document.getElementById('movies-list');
 
 // Termo padrão para exibição inicial
 fetchMovies("Inception");
 
 async function fetchMovies(query) {
+    if (!API_KEY) {
+        moviesList.innerHTML = '<p class="text-center text-danger">Falta a chave da API. Copie config.example.js para config.js e adicione a sua chave.</p>';
+        return;
+    }
     try {
         const response = await fetch(`${API_URL}?query=${encodeURIComponent(query)}`, {
             headers: {
